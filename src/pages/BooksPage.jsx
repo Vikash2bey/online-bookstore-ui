@@ -16,7 +16,6 @@ export default function BooksPage({ addItem, cartError }) {
 
     useEffect(() => {
         const controller = new AbortController();
-
         bookApi.getAll({ page: request.page, size: request.size, signal: controller.signal })
             .then((data) => {
                 if (!controller.signal.aborted) {
